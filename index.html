@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNK - Perlindungan Nusantara Komunitas</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <style>
+        /* Animasi Latar Belakang Luar Angkasa */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        #stars {
+            width: 1px; height: 1px; background: transparent;
+            box-shadow: 1744px 122px #FFF, 134px 1321px #FFF, 500px 500px #FFF; /* Contoh titik bintang */
+            animation: animStar 50s linear infinite;
+        }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        /* Container Utama */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        /* Logo PNK Animasi */
+        .logo-pnk {
+            font-size: 3rem;
+            font-weight: bold;
+            letter-spacing: 10px;
+            background: linear-gradient(90deg, #00d2ff, #928DAB, #00d2ff);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 4s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0%; }
+            100% { background-position: 200%; }
+        }
+
+        /* Tombol 3D */
+        .btn-3d {
+            position: relative;
+            background: #444;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px #222;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px #111;
+            transform: translateY(3px);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #555;
+            color: white;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .hidden { display: none; }
+
+        /* Fitur Keamanan Tersembunyi */
+        #security-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div id="security-layer"></div> <div class="container">
+    <div id="page1" class="card">
+        <div class="logo-pnk">PNK</div>
+        <p>Perlindungan Nusantara Komunitas</p>
+        <button class="btn-3d" onclick="showPage('page2')">MASUK</button>
+    </div>
+
+    <div id="page2" class="card hidden">
+        <h2>Akses Akun</h2>
+        <p style="font-size: 0.8rem; color: #aaa;">Username & Password Bebas</p>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <button class="btn-3d" onclick="validateLogin()">LANJUT</button>
+    </div>
+
+    <div id="page3" class="card hidden">
+        <h3>Biodata Anggota PNK</h3>
+        <input type="text" placeholder="Nama Lengkap">
+        <input type="number" placeholder="Umur">
+        <input type="date" placeholder="Tanggal Lahir">
+        <select>
+            <option value="">Jenis Kelamin</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+        </select>
+        <input type="text" placeholder="ID/Link Akun TikTok">
+        <input type="text" placeholder="Asal Kota/Daerah">
+        <textarea placeholder="Alasan Bergabung"></textarea>
+        <button class="btn-3d" onclick="showPage('page4')">KIRIM DATA</button>
+    </div>
+
+    <div id="page4" class="card hidden">
+        <h3>Pilih Jalur Komunikasi</h3>
+        <button class="btn-3d" onclick="showPage('page5')">WhatsApp Biasa</button>
+        <button class="btn-3d" onclick="showPage('page5')">WhatsApp Bisnis</button>
+    </div>
+
+    <div id="page5" class="card hidden">
+        <h3>Akses Pusat PNK</h3>
+        <a href="https://chat.whatsapp.com/KJQGOzP9OazAF3MbyUFx65" class="btn-3d" style="width: 80%;">Komunitas 1</a>
+        <a href="https://chat.whatsapp.com/L0tUvAFxcw75l6oasLUjHL" class="btn-3d" style="width: 80%;">Komunitas 2 (Otomatis)</a>
+        <a href="https://whatsapp.com/channel/0029VbCSJzPISTkPirtPBx1O" class="btn-3d" style="width: 80%; background: #25D366;">Saluran WhatsApp</a>
+        <a href="https://www.tiktok.com/@satriaofficial170?_r=1&_t=ZS-95xEYRu2crA" class="btn-3d" style="width: 80%; background: #000;">TikTok Owner</a>
+    </div>
+</div>
+
+<script>
+    // Navigasi Halaman
+    function showPage(pageId) {
+        document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+        document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    // Validasi Login Bebas
+    function validateLogin() {
+        const u = document.getElementById('user').value;
+        const p = document.getElementById('pass').value;
+        if(u !== "" && p !== "") {
+            showPage('page3');
+        } else {
+            alert("Harap isi username dan password bebas Anda.");
+        }
+    }
+
+    // Fitur Keamanan AI Tersembunyi
+    // Melindungi dari inspect element & copy-paste ilegal
+    document.onkeydown = function(e) {
+        if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0))) {
+            return false;
+        }
+    }
+
+    // Simulasi Background Bintang Dinamis
+    const starContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+        let star = document.createElement('div');
+        star.style.position = 'absolute';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.width = '2px';
+        star.style.height = '2px';
+        star.style.background = 'white';
+        star.style.opacity = Math.random();
+        starContainer.appendChild(star);
+    }
+</script>
+
+</body>
+</html>
